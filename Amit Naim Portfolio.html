@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amit Naim — Senior Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #0C0C14;
+    --ink-2:     #14141F;
+    --accent:    #0070C0;
+    --accent-l:  #4FA6E6;
+    --accent-soft: #DCEDF9;
+    --off-w:     #F7F6F3;
+    --paper:     #FBFAF7;
+    --mid:       #6B7280;
+    --mid-2:     #9CA3AF;
+    --white:     #FFFFFF;
+    --stroke:    #E5E2DE;
+    --stroke-d:  rgba(255,255,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; background: var(--ink); overflow-x: hidden; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Full-width backgrounds; content centered to 1200px via this gutter */
+    --gutter: max(48px, calc((100% - 1200px) / 2));
+  }
+
+  ::selection { background: var(--accent); color: var(--white); }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px var(--gutter);
+    background: rgba(12,12,20,0.78);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.3s;
+  }
+  body.nav-light nav {
+    background: rgba(251,250,247,0.78);
+    border-bottom: 1px solid var(--stroke);
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px; font-weight: 400; letter-spacing: 0.01em;
+    color: var(--white); text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  body.nav-light .nav-logo { color: var(--ink); }
+  .nav-logo .logo-mark {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent);
+    display: inline-flex; align-items: center; justify-content: center;
+    color: white; font-family: 'Inter', sans-serif;
+    font-size: 12px; font-weight: 600; letter-spacing: 0;
+  }
+  .nav-logo strong { font-weight: 700; color: var(--white); }
+  body.nav-light .nav-logo strong { color: var(--ink); }
+  .nav-logo em { font-style: italic; font-weight: 300; color: var(--accent-l); }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(255,255,255,0.55);
+    text-decoration: none; transition: color 0.2s;
+    position: relative;
+  }
+  body.nav-light .nav-links a { color: var(--mid); }
+  .nav-links a:hover { color: var(--white); }
+  body.nav-light .nav-links a:hover { color: var(--ink); }
+  .nav-links a::after {
+    content: ''; position: absolute; left: 0; bottom: -6px;
+    width: 0; height: 1px; background: var(--accent-l);
+    transition: width 0.25s;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .lang-toggle {
+    display: flex; align-items: center;
+    background: rgba(255,255,255,0.08); border-radius: 100px;
+    padding: 3px; gap: 0;
+  }
+  body.nav-light .lang-toggle { background: rgba(12,12,20,0.06); }
+  .lang-btn {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 5px 12px; border-radius: 100px;
+    border: none; cursor: pointer; transition: all 0.2s;
+    background: transparent; color: rgba(255,255,255,0.5);
+    font-family: inherit;
+  }
+  body.nav-light .lang-btn { color: var(--mid); }
+  .lang-btn.active {
+    background: var(--accent); color: var(--white);
+    box-shadow: 0 2px 8px -2px var(--accent);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: calc(100vh - 200px);
+    background: var(--ink);
+    color: var(--white);
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    column-gap: 56px;
+    padding: 50px var(--gutter) 0;
+    position: relative; overflow: hidden;
+  }
+  .hero-content { align-self: center; grid-column: 1; grid-row: 1; }
+  body[data-dark-hero="0"] .hero { background: var(--paper); color: var(--ink); }
+  body[data-dark-hero="0"] .hero-name { color: var(--ink); }
+  body[data-dark-hero="0"] .hero-desc { color: rgba(12,12,20,0.55); }
+  body[data-dark-hero="0"] .hero-desc strong { color: var(--ink); }
+  body[data-dark-hero="0"] .hero-eyebrow { color: var(--accent); }
+  body[data-dark-hero="0"] .hero-bg { opacity: 0.4; }
+  body[data-dark-hero="0"] .hero-grid-line {
+    background-image:
+      linear-gradient(rgba(12,12,20,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(12,12,20,0.04) 1px, transparent 1px);
+  }
+  body[data-dark-hero="0"] .btn-ghost { color: rgba(12,12,20,0.6); border-color: rgba(12,12,20,0.15); }
+  body[data-dark-hero="0"] .btn-ghost:hover { color: var(--ink); border-color: rgba(12,12,20,0.4); }
+  body[data-dark-hero="0"] .scroll-hint { color: rgba(12,12,20,0.4); }
+  body[data-dark-hero="0"] .scroll-line { background: linear-gradient(to bottom, rgba(12,12,20,0.4), transparent); }
+  body[data-dark-hero="0"] .hero-meta-strip { color: rgba(12,12,20,0.5); border-top-color: rgba(12,12,20,0.1); }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 30%, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, color-mix(in srgb, var(--accent) 10%, transparent) 0%, transparent 60%);
+    transition: opacity 0.4s;
+  }
+  .hero-grid-line {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent 90%);
+  }
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--accent-l);
+    margin-bottom: 24px; position: relative; z-index: 1;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 24px; height: 1px;
+    background: currentColor; opacity: 0.6;
+  }
+  .hero-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(64px, 8.5vw, 132px);
+    font-weight: 300; line-height: 0.88; letter-spacing: -0.025em;
+    color: var(--white); position: relative; z-index: 1;
+    margin-bottom: 30px;
+    text-wrap: balance;
+  }
+  .hero-name em { font-style: italic; font-weight: 300; color: var(--accent-l); }
+  body[data-hero-type="sans-bold"] .hero-name {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700; letter-spacing: -0.04em; line-height: 0.92;
+  }
+  body[data-hero-type="sans-bold"] .hero-name em { font-style: normal; font-weight: 300; }
+  body[data-hero-type="mono"] .hero-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500; letter-spacing: -0.04em;
+    font-size: clamp(56px, 8vw, 112px);
+  }
+  body[data-hero-type="mono"] .hero-name em { font-style: normal; font-weight: 400; }
+
+  .hero-bottom {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    position: relative; z-index: 1;
+  }
+
+  /* ─── GOOEY MORPH PORTRAIT ─── */
+  .hero-portrait {
+    grid-column: 2; grid-row: 1;
+    align-self: center;
+    margin-top: 0;
+    justify-self: center;
+    position: relative; z-index: 1;
+    width: min(30vw, 360px);
+    aspect-ratio: 5 / 6;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .face-wrap {
+    position: relative;
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  /* Gooey blob — vivid cyan→purple, sits BEHIND the photo */
+  .gooey {
+    position: absolute;
+    inset: -26px;
+    border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+    background-image: linear-gradient(135deg, #34e0f0 0%, #b400ff 100%);
+    animation: morph 3s linear infinite;
+    transform-style: preserve-3d;
+    outline: 1px solid transparent;
+    will-change: border-radius, transform;
+    z-index: 1;
+  }
+  .gooey::before, .gooey::after {
+    content: ''; position: absolute; inset: 0;
+    display: block;
+    border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+    box-shadow: 5px 5px 89px rgba(0, 102, 255, 0.21);
+    will-change: border-radius, transform, opacity;
+    background-image: linear-gradient(120deg, rgba(0,67,255,.55) 0%, rgba(0,103,255,.89) 100%);
+  }
+  .gooey::before { animation: morph 1.5s linear infinite; animation-delay: 200ms; opacity: .21; }
+  .gooey::after  { animation: morph 3s   linear infinite; animation-delay: 400ms; opacity: .55; }
+
+  /* Face container — clips to morph shape via JS-synced border-radius */
+  .face-img-container {
+    position: relative;
+    width: 100%; height: 100%;
+    border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+    overflow: hidden;
+    z-index: 2;
+    background: #fff;
+    will-change: border-radius;
+    box-shadow: 0 24px 70px -20px rgba(0,0,0,0.55);
+  }
+  .face-photo {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center 12%;
+    opacity: 0; transition: opacity 0.2s ease-in-out;
+    pointer-events: none;
+    -webkit-user-drag: none; user-select: none;
+  }
+  .face-photo.active { opacity: 1; }
+  .face-photo.exit   { opacity: 0; }
+
+  @keyframes morph {
+    0%, 100% {
+      border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+      transform: translate3d(0,0,0) rotateZ(0.01deg);
+    }
+    34% {
+      border-radius: 70% 30% 46% 54% / 30% 29% 71% 70%;
+      transform: translate3d(0,5px,0) rotateZ(0.01deg);
+    }
+    50% { transform: translate3d(0,0,0) rotateZ(0.01deg); }
+    67% {
+      border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%;
+      transform: translate3d(0,-3px,0) rotateZ(0.01deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gooey, .gooey::before, .gooey::after { animation: none; }
+  }
+  .hero-desc {
+    max-width: 520px;
+    font-size: 17px; font-weight: 300; line-height: 1.65;
+    color: rgba(255,255,255,0.58);
+  }
+  .hero-desc strong { color: rgba(255,255,255,0.92); font-weight: 500; }
+  .hero-tagline {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(22px, 2.8vw, 30px); font-weight: 300; line-height: 1.4;
+    color: rgba(255,255,255,0.72); letter-spacing: -0.01em;
+    margin-top: 18px; font-style: italic;
+  }
+  .hero-availability {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-top: 20px; padding: 8px 18px 8px 14px;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 100px; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.04em; color: rgba(255,255,255,0.78);
+  }
+  .avail-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #34C759; box-shadow: 0 0 8px rgba(52,199,89,0.6);
+    flex-shrink: 0;
+  }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 24px; border-radius: 2px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: transform 0.15s, background 0.2s, border-color 0.2s, color 0.2s;
+    font-family: inherit;
+  }
+  .btn-primary { background: var(--accent); color: var(--white); }
+  .btn-primary:hover { background: color-mix(in srgb, var(--accent) 80%, black); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; color: rgba(255,255,255,0.75);
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+  .btn .arrow { display: inline-block; transition: transform 0.2s; }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  /* Hero meta strip — at the bottom */
+  .hero-meta-strip {
+    grid-column: 1 / -1;
+    position: relative; z-index: 1;
+    margin-top: 50px;
+    padding: 24px 0 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; gap: 64px; flex-wrap: wrap;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.42);
+  }
+  .hero-meta-strip span strong { color: rgba(255,255,255,0.85); font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 15px; display: block; margin-bottom: 2px; }
+  body[data-dark-hero="0"] .hero-meta-strip span strong { color: var(--ink); }
+
+  /* ─── SCROLL INDICATOR ─── */
+  .scroll-hint {
+    position: absolute; bottom: 32px; right: 48px; z-index: 3;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.3); font-size: 9px; letter-spacing: 0.2em;
+    text-transform: uppercase; font-weight: 500;
+    pointer-events: none;
+  }
+  body[data-scroll-hint="0"] .scroll-hint { display: none; }
+  .scroll-line {
+    width: 1px; height: 56px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: scrollPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.08); }
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 120px var(--gutter); }
+  .section-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 48px; margin-bottom: 64px;
+  }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .section-label::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 5.4vw, 72px); font-weight: 300;
+    line-height: 1.05; letter-spacing: -0.02em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+  .section-aside {
+    max-width: 320px;
+    font-size: 14px; font-weight: 400; line-height: 1.6;
+    color: var(--mid);
+  }
+
+  /* ─── WORK SECTION ─── */
+  .work-section {
+    background: var(--ink); color: var(--white);
+    padding-top: 26px; padding-bottom: 0;
+  }
+  .work-section .section-title { color: var(--white); }
+  .work-section .section-label { color: var(--accent-l); }
+  .work-section .section-label::before { background: var(--accent-l); }
+  .work-section .section-aside { color: rgba(255,255,255,0.45); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .project-card {
+    position: relative; height: 420px;
+    overflow: hidden; cursor: pointer;
+    background: var(--ink-2);
+    grid-column: span 2;
+    isolation: isolate;
+  }
+  .project-card:nth-child(1) { grid-column: span 4; }
+  .project-card:nth-child(2) { grid-column: span 2; }
+
+  .project-art {
+    position: absolute; inset: 0;
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .project-art svg { width: 100%; height: 100%; display: block; }
+  .project-card:hover .project-art { transform: scale(1.04); }
+
+  body[data-image-treatment="mono"] .project-art {
+    filter: grayscale(1) contrast(1.05);
+  }
+  body[data-image-treatment="abstract"] .project-art {
+    opacity: 0;
+  }
+  body[data-image-treatment="abstract"] .project-card {
+    background:
+      radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+      var(--ink-2);
+  }
+
+  .project-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,8,15,0.95) 0%, rgba(8,8,15,0.3) 55%, transparent 100%);
+    transition: opacity 0.3s;
+  }
+  .project-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 32px 36px;
+    z-index: 2;
+  }
+  .project-tag {
+    display: inline-block;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent-l);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    padding: 4px 10px; border-radius: 100px;
+    margin-bottom: 14px;
+  }
+  .project-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px; font-weight: 400; line-height: 1.15;
+    color: var(--white); margin-bottom: 8px;
+    text-wrap: balance;
+  }
+  .project-card:nth-child(1) .project-name { font-size: 44px; font-weight: 400; }
+  .project-card:nth-child(1) .project-tag { padding: 5px 12px; }
+  .project-meta {
+    font-size: 12px; color: rgba(255,255,255,0.45);
+    letter-spacing: 0.04em;
+  }
+  .project-arrow {
+    position: absolute; top: 24px; right: 24px; z-index: 2;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white); backdrop-filter: blur(8px);
+    opacity: 0; transform: translateY(8px);
+    transition: opacity 0.3s, transform 0.3s, background 0.2s;
+  }
+  .project-card:hover .project-arrow { opacity: 1; transform: translateY(0); }
+  .project-card:hover .project-arrow { background: var(--accent); border-color: var(--accent); }
+
+  /* RTL flip for big card */
+  body.he .project-card:nth-child(1) { order: 0; }
+
+  /* ─── ABOUT SECTION ─── */
+  .about-section { background: var(--paper); color: var(--ink); }
+  .about-grid {
+    display: grid; grid-template-columns: 1.1fr 1fr;
+    gap: 96px; align-items: start;
+  }
+  .about-text p {
+    font-size: 18px; font-weight: 300; line-height: 1.7;
+    color: var(--mid); margin-bottom: 22px;
+  }
+  .about-text p strong { color: var(--ink); font-weight: 500; }
+  .about-text p:first-of-type {
+    font-size: 22px; line-height: 1.55;
+    color: var(--ink);
+    font-weight: 300;
+  }
+  .about-text p:first-of-type strong { color: var(--accent); font-weight: 400; }
+
+  .skills-block { display: flex; flex-direction: column; gap: 40px; padding-top: 6px; }
+  .skill-group-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .skill-group-label::before {
+    content: ''; width: 18px; height: 1px; background: var(--accent);
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-pill {
+    font-size: 12px; font-weight: 400; letter-spacing: 0.02em;
+    padding: 7px 14px; border-radius: 100px;
+    background: var(--white);
+    border: 1px solid var(--stroke);
+    color: var(--ink);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .skill-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ─── EXPERIENCE STRIP ─── */
+  .exp-strip {
+    background: var(--ink); color: var(--white);
+    padding: 120px var(--gutter);
+  }
+  .exp-strip .section-title { color: var(--white); }
+  .exp-strip .section-label { color: var(--accent-l); }
+  .exp-strip .section-label::before { background: var(--accent-l); }
+  .exp-strip .section-aside { color: rgba(255,255,255,0.45); }
+  .exp-list { display: flex; flex-direction: column; margin-top: 24px; }
+  .exp-row {
+    display: grid; grid-template-columns: 140px 1.4fr 1.4fr auto;
+    align-items: center; padding: 24px 0;
+    border-top: 1px solid rgba(255,255,255,0.08); gap: 24px;
+    transition: background 0.2s, padding 0.2s;
+    cursor: default;
+  }
+  .exp-row:last-child { border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .exp-row:hover { padding-left: 12px; padding-right: 12px; background: rgba(255,255,255,0.02); }
+  .exp-year { font-size: 13px; color: rgba(255,255,255,0.45); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em; }
+  .exp-company {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px; font-weight: 400; color: var(--white);
+  }
+  .exp-role { font-size: 14px; color: rgba(255,255,255,0.65); }
+  .exp-tag {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; padding: 5px 12px; border-radius: 100px;
+    color: var(--accent-l);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    justify-self: end;
+    white-space: nowrap;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-section {
+    background: var(--paper);
+    padding: 160px var(--gutter);
+    text-align: center;
+  }
+  .contact-section .section-label { justify-content: center; }
+  .contact-section .section-title { margin: 0 auto 56px; max-width: 14ch; }
+  .contact-section .section-title em { display: inline; }
+  .contact-row {
+    display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+    margin-bottom: 56px;
+  }
+  .contact-secondary {
+    display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+    font-size: 13px; color: var(--mid);
+    border-top: 1px solid var(--stroke);
+    padding-top: 32px;
+    max-width: 600px; margin: 0 auto;
+  }
+  .contact-secondary a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--stroke); padding-bottom: 2px; transition: border-color 0.2s; }
+  .contact-secondary a:hover { border-color: var(--accent); }
+  .contact-secondary span { display: block; }
+  .contact-secondary .label { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mid-2); margin-bottom: 6px; font-weight: 600; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.4);
+    padding: 32px var(--gutter);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; letter-spacing: 0.04em;
+    flex-wrap: wrap; gap: 16px;
+  }
+  footer a { color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
+  footer a:hover { color: var(--white); }
+  footer .footer-mark {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px; color: rgba(255,255,255,0.85);
+    font-style: italic;
+  }
+
+  /* ─── FADE IN ─── */
+  .fade-up {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── CASE STUDY MODAL ─── */
+  .cs-modal {
+    position: fixed; inset: 0; z-index: 200;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .cs-modal.open { pointer-events: auto; opacity: 1; }
+  .cs-backdrop {
+    position: absolute; inset: 0;
+    background: rgba(8,8,15,0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .cs-sheet {
+    position: absolute; top: 0; right: 0; bottom: 0;
+    width: min(880px, 100vw);
+    background: var(--paper);
+    overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform 0.45s cubic-bezier(0.32, 0.72, 0.24, 1);
+    box-shadow: -24px 0 80px -20px rgba(0,0,0,0.4);
+  }
+  body.he .cs-sheet { right: auto; left: 0; transform: translateX(-100%); box-shadow: 24px 0 80px -20px rgba(0,0,0,0.4); }
+  .cs-modal.open .cs-sheet { transform: translateX(0); }
+
+  .cs-close {
+    position: fixed; top: 24px; right: 24px; z-index: 10;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,0.9);
+    border: 1px solid var(--stroke);
+    color: var(--ink); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+    backdrop-filter: blur(8px);
+  }
+  body.he .cs-close { right: auto; left: 24px; }
+  .cs-close:hover { background: var(--accent); color: white; border-color: var(--accent); transform: rotate(90deg); }
+
+  .cs-hero {
+    position: relative;
+    height: 380px;
+    background: var(--ink);
+    overflow: hidden;
+    color: white;
+  }
+  .cs-art { position: absolute; inset: 0; }
+  .cs-art svg { width: 100%; height: 100%; }
+  .cs-hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,8,15,0.95) 0%, rgba(8,8,15,0.2) 70%, transparent);
+  }
+  .cs-hero-inner {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 36px 48px;
+    z-index: 1;
+  }
+  .cs-tag {
+    display: inline-block;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--accent-l);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    padding: 5px 12px; border-radius: 100px;
+    margin-bottom: 16px;
+  }
+  .cs-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(36px, 5vw, 54px);
+    font-weight: 400; line-height: 1.05; letter-spacing: -0.02em;
+    color: white; margin-bottom: 8px;
+    text-wrap: balance;
+  }
+  .cs-meta {
+    font-size: 13px; color: rgba(255,255,255,0.55);
+    letter-spacing: 0.04em;
+  }
+
+  .cs-body { padding: 56px 48px 96px; max-width: 720px; }
+  .cs-summary {
+    font-size: 22px; line-height: 1.5; font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 48px;
+    text-wrap: pretty;
+  }
+  .cs-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 28px 0;
+    border-top: 1px solid var(--stroke);
+    border-bottom: 1px solid var(--stroke);
+    margin-bottom: 56px;
+  }
+  .cs-stats > div { display: flex; flex-direction: column; gap: 4px; }
+  .cs-stats dt {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--mid-2);
+  }
+  .cs-stats dd { font-size: 14px; color: var(--ink); font-weight: 400; }
+  .cs-section { margin-bottom: 48px; }
+  .cs-section h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px; font-weight: 400; color: var(--ink);
+    margin-bottom: 16px; font-style: italic;
+  }
+  .cs-section p {
+    font-size: 17px; line-height: 1.7; font-weight: 300; color: var(--mid);
+    text-wrap: pretty;
+  }
+
+  .cs-nav {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-top: 64px;
+    border-top: 1px solid var(--stroke);
+    padding-top: 24px;
+  }
+  .cs-nav-btn {
+    text-align: left;
+    background: transparent; border: 1px solid var(--stroke);
+    padding: 20px 24px; border-radius: 4px;
+    cursor: pointer; font-family: inherit;
+    transition: border-color 0.2s, background 0.2s;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .cs-nav-btn.cs-nav-end { text-align: right; align-items: flex-end; }
+  .cs-nav-btn:hover { border-color: var(--accent); background: var(--white); }
+  .cs-nav-dir { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+  .cs-nav-title { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 400; color: var(--ink); line-height: 1.2; }
+  body.he .cs-nav-btn { text-align: right; align-items: flex-end; }
+  body.he .cs-nav-btn.cs-nav-end { text-align: left; align-items: flex-start; }
+
+  /* ─── HEBREW MODE ─── */
+  body.he { direction: rtl; }
+  body.he .hero-eyebrow::before { display: none; }
+  body.he .hero-eyebrow::after {
+    content: ''; width: 24px; height: 1px;
+    background: currentColor; opacity: 0.6;
+    margin-right: -14px;
+  }
+  body.he .section-label::before { display: none; }
+  body.he .section-label::after {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+  }
+  body.he .skill-group-label::before { display: none; }
+  body.he .skill-group-label::after {
+    content: ''; width: 18px; height: 1px; background: var(--accent);
+  }
+  .he-text { display: none; }
+  .en-text { display: inline; }
+  body.he .he-text { display: inline; }
+  body.he .en-text { display: none; }
+  body.he .hero-name, body.he .section-title, body.he .cs-title, body.he .exp-company {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+  }
+  body.he .cs-section h3 { font-family: 'Inter', sans-serif; font-weight: 400; font-style: normal; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1100px) {
+    .projects-grid { grid-template-columns: repeat(4, 1fr); }
+    .project-card { grid-column: span 2; }
+    .project-card:nth-child(1) { grid-column: span 4; }
+    .project-card:nth-child(2) { grid-column: span 4; }
+    .project-card:nth-child(5), .project-card:nth-child(6) { grid-column: span 2; }
+    .project-card:nth-child(7) { grid-column: span 4; }
+  }
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links a:not(:last-child) { display: none; }
+    .hero { padding: 0 24px 56px; }
+    section, .exp-strip { padding: 80px 24px; }
+    .section-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card { grid-column: span 1 !important; height: 380px !important; }
+    .about-grid { grid-template-columns: 1fr; gap: 56px; }
+    .exp-row { grid-template-columns: 90px 1fr auto; gap: 12px; }
+    .exp-row .exp-role { display: none; }
+    .exp-company { font-size: 18px; }
+    .hero-bottom { grid-template-columns: 1fr; }
+    .hero-meta-strip { gap: 32px; }
+    .hero { grid-template-columns: 1fr; grid-template-rows: auto auto auto; padding: 96px 24px 0; row-gap: 32px; }
+    .hero-content { grid-row: 1; }
+    .hero-portrait { grid-row: 2; width: min(64vw, 300px); margin: 0 auto; }
+    .hero-meta-strip { grid-row: 3; margin-top: 8px; }
+    .cs-sheet { width: 100vw; }
+    .cs-body { padding: 40px 28px 64px; }
+    .cs-hero-inner { padding: 28px 28px; }
+    .cs-stats { grid-template-columns: 1fr; gap: 16px; }
+    .cs-nav { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body data-dark-hero="1" data-hero-type="serif-italic" data-image-treatment="stylized" data-scroll-hint="1">
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <span class="logo-mark">UX</span>
+    <strong>Amit Naim</strong> <em>Product Designer</em>
+  </a>
+  <div class="nav-links">
+    <a href="#work"><span class="en-text">Work</span><span class="he-text">עבודות</span></a>
+    <a href="#about"><span class="en-text">About</span><span class="he-text">אודות</span></a>
+    <a href="#experience"><span class="en-text">Experience</span><span class="he-text">ניסיון</span></a>
+    <a href="#contact"><span class="en-text">Contact</span><span class="he-text">צור קשר</span></a>
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="he">HE</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-line" style="background-size: cover"></div>
+  <div class="hero-content">
+  <div class="hero-eyebrow">
+    <span class="en-text">Senior Product Designer · 15+ years · Tel Aviv</span>
+    <span class="he-text">מעצב מוצר בכיר · 15+ שנה · תל אביב</span>
+  </div>
+  <h1 class="hero-name" style="font-weight: 700">
+    Amit Naim<br><em style="font-size: 89px">Product Designer</em>
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      <span class="en-text">
+        I design <strong>complex systems</strong> that work under pressure —
+        defense intelligence, medical imaging, retail AI, fintech.
+        Products that make hard problems feel <strong>simple</strong>.
+      </span>
+      <span class="he-text">
+        מעצב <strong>מערכות מורכבות</strong> שעובדות תחת לחץ —
+        ביטחון, הדמיה רפואית, AI קמעונאי, פינטק.
+        מוצרים שהופכים בעיות קשות ל<strong>פשוטות</strong>.
+      </span>
+    </p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn btn-primary">
+        <span class="en-text">View work</span>
+        <span class="he-text">עבודות</span>
+        <span class="arrow">→</span>
+      </a>
+      <a href="#contact" class="btn btn-ghost">
+        <span class="en-text">Get in touch</span>
+        <span class="he-text">צור קשר</span>
+      </a>
+    </div>
+  </div>
+  </div>
+
+  <div class="hero-portrait">
+    <div class="face-wrap">
+      <div class="gooey" id="gooeyBlob"></div>
+      <div class="face-img-container" id="faceContainer">
+        <img class="face-photo" data-face="1" src="faces/face_01.png" alt="Amit Naim" loading="eager">
+        <img class="face-photo" data-face="2" src="faces/face_02.png" alt="" aria-hidden="true">
+        <img class="face-photo" data-face="3" src="faces/face_03.png" alt="" aria-hidden="true">
+        <img class="face-photo" data-face="4" src="faces/face_04.png" alt="" aria-hidden="true">
+        <img class="face-photo active" data-face="5" src="faces/face_05.png" alt="" aria-hidden="true">
+        <img class="face-photo" data-face="6" src="faces/face_06.png" alt="" aria-hidden="true">
+        <img class="face-photo" data-face="7" src="faces/face_07.png" alt="" aria-hidden="true">
+        <img class="face-photo" data-face="8" src="faces/face_08.png" alt="" aria-hidden="true">
+        <img class="face-photo" data-face="9" src="faces/face_09.png" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-meta-strip">
+    <span><strong>15+</strong><span class="en-text">years of practice</span><span class="he-text">שנות עיסוק</span></span>
+    <span><strong>7 domains</strong><span class="en-text">defense → civic tech</span><span class="he-text">ביטחון ← טק אזרחי</span></span>
+    <span><strong>Givatayim</strong><span class="en-text">based in Israel</span><span class="he-text">ישראל</span></span>
+    <span><strong>Available</strong><span class="en-text">for senior IC + lead roles</span><span class="he-text">לתפקידי IC ולידרשיפ</span></span>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span class="en-text">scroll</span>
+    <span class="he-text">גלילה</span>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work-section" id="work">
+  <div class="section-head fade-up">
+    <div>
+      <p class="section-label">
+        <span class="en-text">Selected Work</span>
+        <span class="he-text">עבודות נבחרות</span>
+      </p>
+      <h2 class="section-title">
+        <span class="en-text">Seven case studies.
+Seven impossible rooms.</span>
+        <span class="he-text">שבעה פרויקטים.<br>שבעה חדרים <em>בלתי אפשריים</em>.</span>
+      </h2>
+    </div>
+    <p class="section-aside">
+      <span class="en-text">Each card opens a case study. Tap any project to read the problem, my role, and how it landed.</span>
+      <span class="he-text">כל כרטיס פותח סיפור מקרה. הקליקו על פרויקט כדי לקרוא את הבעיה, התפקיד שלי, ואיך זה נחת.</span>
+    </p>
+  </div>
+
+  <!-- Projects grid is populated by portfolio-modal.js -->
+  <div class="projects-grid fade-up"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="section-head fade-up">
+    <div>
+      <p class="section-label">
+        <span class="en-text">About</span>
+        <span class="he-text">אודות</span>
+      </p>
+      <h2 class="section-title">
+        <span class="en-text">Design that lives in<br><em>high-stakes</em> environments.</span>
+        <span class="he-text">עיצוב שחי בסביבות<br><em>קריטיות</em>.</span>
+      </h2>
+    </div>
+  </div>
+  <div class="about-grid fade-up">
+    <div class="about-text">
+      <p>
+        <span class="en-text">
+          I'm a <strong>Senior Product Designer</strong> with 15+ years building
+          complex, data-heavy systems where the wrong UI costs real money — or worse.
+        </span>
+        <span class="he-text">
+          אני <strong>מעצב מוצר בכיר</strong> עם 15+ שנים של בנייה
+          של מערכות מורכבות ועתירות נתונים, שבהן UI שגוי עולה כסף — או גרוע מכך.
+        </span>
+      </p>
+      <p>
+        <span class="en-text">
+          My work sits at the intersection of research, systems thinking, and visual precision.
+          I lead design end-to-end: stakeholder alignment, field research, IA, interaction,
+          design systems, accessibility, and developer handoff. I write the case before I draw it.
+        </span>
+        <span class="he-text">
+          עבודתי בצומת שבין מחקר, חשיבה מערכתית ודיוק ויזואלי.
+          אני מוביל עיצוב מקצה לקצה: התאמת בעלי-עניין, מחקר שדה, ארכיטקטורת מידע,
+          אינטראקציה, מערכות עיצוב, נגישות, ומסירה למפתחים. כותב את התיק לפני שאני מצייר אותו.
+        </span>
+      </p>
+      <p>
+        <span class="en-text">
+          B.A. in Visual Communication (Honors) from Shenkar College of Engineering, Design &amp; Art.
+          Currently completing an M.Des at HIT — Holon Institute of Technology.
+        </span>
+        <span class="he-text">
+          תואר ראשון בתקשורת חזותית (בהצטיינות) משנקר.
+          כעת משלים תואר שני בעיצוב בהי״ט — מכון טכנולוגי חולון.
+        </span>
+      </p>
+      <p>
+        <span class="en-text">
+          When I'm not designing for screens I draw type by hand, restore old camera lenses,
+          and chase my kids around Givatayim.
+        </span>
+        <span class="he-text">
+          כשאני לא מעצב מסכים — אני משרבט אותיות ביד, משחזר עדשות מצלמה ישנות,
+          ורודף אחרי הילדים שלי בגבעתיים.
+        </span>
+      </p>
+      <div style="margin-top: 36px;">
+        <a href="#contact" class="btn btn-primary">
+          <span class="en-text">Get in touch</span>
+          <span class="he-text">צור קשר</span>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+    <div class="skills-block">
+      <div>
+        <p class="skill-group-label">
+          <span class="en-text">Domains</span>
+          <span class="he-text">תחומים</span>
+        </p>
+        <div class="skill-pills">
+          <span class="skill-pill"><span class="en-text">Defense &amp; Intelligence</span><span class="he-text">ביטחון ומודיעין</span></span>
+          <span class="skill-pill"><span class="en-text">Health Tech</span><span class="he-text">טכנולוגיות בריאות</span></span>
+          <span class="skill-pill"><span class="en-text">Retail AI</span><span class="he-text">AI קמעונאי</span></span>
+          <span class="skill-pill"><span class="en-text">B2B SaaS</span><span class="he-text">B2B SaaS</span></span>
+          <span class="skill-pill"><span class="en-text">Fintech</span><span class="he-text">פינטק</span></span>
+          <span class="skill-pill"><span class="en-text">Civic Tech</span><span class="he-text">טק אזרחי</span></span>
+        </div>
+      </div>
+      <div>
+        <p class="skill-group-label">
+          <span class="en-text">Capabilities</span>
+          <span class="he-text">יכולות</span>
+        </p>
+        <div class="skill-pills">
+          <span class="skill-pill"><span class="en-text">Product Strategy</span><span class="he-text">אסטרטגיית מוצר</span></span>
+          <span class="skill-pill"><span class="en-text">UX Research</span><span class="he-text">מחקר UX</span></span>
+          <span class="skill-pill"><span class="en-text">Design Systems</span><span class="he-text">מערכות עיצוב</span></span>
+          <span class="skill-pill"><span class="en-text">Interaction Design</span><span class="he-text">עיצוב אינטראקציה</span></span>
+          <span class="skill-pill"><span class="en-text">Prototyping</span><span class="he-text">פרוטוטייפינג</span></span>
+          <span class="skill-pill"><span class="en-text">WCAG Accessibility</span><span class="he-text">נגישות WCAG</span></span>
+          <span class="skill-pill"><span class="en-text">Developer Handoff</span><span class="he-text">מסירה למפתחים</span></span>
+          <span class="skill-pill"><span class="en-text">Workshop Facilitation</span><span class="he-text">הנחיית סדנאות</span></span>
+        </div>
+      </div>
+      <div>
+        <p class="skill-group-label">
+          <span class="en-text">Tools</span>
+          <span class="he-text">כלים</span>
+        </p>
+        <div class="skill-pills">
+          <span class="skill-pill">Figma</span>
+          <span class="skill-pill">Sketch</span>
+          <span class="skill-pill">Zeplin</span>
+          <span class="skill-pill">Adobe XD</span>
+          <span class="skill-pill">Photoshop</span>
+          <span class="skill-pill">Illustrator</span>
+          <span class="skill-pill">Principle</span>
+          <span class="skill-pill">Notion</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<div class="exp-strip" id="experience">
+  <div class="section-head fade-up">
+    <div>
+      <p class="section-label">
+        <span class="en-text">Experience</span>
+        <span class="he-text">ניסיון</span>
+      </p>
+      <h2 class="section-title">
+        <span class="en-text">A career across <em>impossible</em> domains.</span>
+        <span class="he-text">קריירה על פני תחומים <em>בלתי אפשריים</em>.</span>
+      </h2>
+    </div>
+    <p class="section-aside">
+      <span class="en-text">From Israeli defense systems and radiology workstations to civic tech for cancer patients — the through-line is calm clarity under pressure.</span>
+      <span class="he-text">ממערכות בטחון ישראליות ותחנות עבודה רדיולוגיות, ועד טק אזרחי לחולי סרטן — חוט מקשר אחד: בהירות רגועה תחת לחץ.</span>
+    </p>
+  </div>
+  <div class="exp-list fade-up">
+    <div class="exp-row">
+      <span class="exp-year">2023 – 2024</span>
+      <span class="exp-company">Ezer Lehaim</span>
+      <span class="exp-role"><span class="en-text">Volunteer Lead Designer · Civic Tech</span><span class="he-text">מעצב מתנדב · טק אזרחי</span></span>
+      <span class="exp-tag"><span class="en-text">Pro-bono</span><span class="he-text">פרו-בונו</span></span>
+    </div>
+    <div class="exp-row">
+      <span class="exp-year">2024 – Present</span>
+      <span class="exp-company"><span class="en-text">Freelance</span><span class="he-text">עצמאי</span></span>
+      <span class="exp-role"><span class="en-text">Senior Product Design Consultant · AI and B2B SaaS Clients</span><span class="he-text">יועץ עיצוב מוצר בכיר · לקוחות AI ו-B2B SaaS</span></span>
+      <span class="exp-tag"><span class="en-text">Consulting</span><span class="he-text">ייעוץ</span></span>
+    </div>
+    <div class="exp-row">
+      <span class="exp-year">2023 – 2024</span>
+      <span class="exp-company">Genesys / Exceed.ai</span>
+      <span class="exp-role"><span class="en-text">Lead Product Designer · Conversational AI</span><span class="he-text">מעצב מוצר מוביל · AI שיחתי</span></span>
+      <span class="exp-tag">AI SaaS</span>
+    </div>
+    <div class="exp-row">
+      <span class="exp-year">2021 – 2022</span>
+      <span class="exp-company">Stor.ai</span>
+      <span class="exp-role"><span class="en-text">Lead Product Designer · Retail Ops</span><span class="he-text">מעצב מוצר מוביל · תפעול קמעונאי</span></span>
+      <span class="exp-tag"><span class="en-text">Retail AI</span><span class="he-text">קמעונאות AI</span></span>
+    </div>
+    <div class="exp-row">
+      <span class="exp-year">2019 – 2021</span>
+      <span class="exp-company">Elbit Systems</span>
+      <span class="exp-role"><span class="en-text">Lead Product Designer · Defense</span><span class="he-text">מעצב מוצר מוביל · ביטחון</span></span>
+      <span class="exp-tag"><span class="en-text">Defense</span><span class="he-text">ביטחון</span></span>
+    </div>
+    <div class="exp-row">
+      <span class="exp-year">2018</span>
+      <span class="exp-company">Dragontail Systems</span>
+      <span class="exp-role"><span class="en-text">Lead Product Designer · QSR + AI</span><span class="he-text">מעצב מוצר מוביל · מסעדות + AI</span></span>
+      <span class="exp-tag"><span class="en-text">Logistics</span><span class="he-text">לוגיסטיקה</span></span>
+    </div>
+    <div class="exp-row">
+      <span class="exp-year">2015 – 2018</span>
+      <span class="exp-company">Philips · Algotec</span>
+      <span class="exp-role"><span class="en-text">Senior Product Designer · PACS Radiology</span><span class="he-text">מעצב מוצר בכיר · PACS רדיולוגיה</span></span>
+      <span class="exp-tag"><span class="en-text">Health Tech</span><span class="he-text">טכנולוגיות בריאות</span></span>
+    </div>
+    <div class="exp-row">
+      <span class="exp-year">2011 – 2013</span>
+      <span class="exp-company">Clalit Health Services</span>
+      <span class="exp-role"><span class="en-text">UI / UX Designer</span><span class="he-text">מעצב UI / UX</span></span>
+      <span class="exp-tag"><span class="en-text">Healthcare</span><span class="he-text">בריאות</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <p class="section-label" style="justify-content: center; display: inline-flex;">
+    <span class="en-text">Contact</span>
+    <span class="he-text">צור קשר</span>
+  </p>
+  <h2 class="section-title fade-up">
+    <span class="en-text">Let's build something <em>impossible</em>.</span>
+    <span class="he-text">בואו נבנה משהו <em>בלתי אפשרי</em>.</span>
+  </h2>
+  <div class="contact-row fade-up">
+    <a href="mailto:amitnaim.designer@gmail.com" class="btn btn-primary">
+      amitnaim.designer@gmail.com
+      <span class="arrow">→</span>
+    </a>
+    <a href="https://www.linkedin.com/in/amitnaim/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="color: var(--ink); border-color: var(--stroke);">
+      LinkedIn
+      <span class="arrow">↗</span>
+    </a>
+  </div>
+  <div class="contact-secondary fade-up">
+    <div>
+      <span class="label">Based in</span>
+      <span>Givatayim, Israel</span>
+    </div>
+    <div>
+      <span class="label">Available</span>
+      <span>Senior IC &amp; Lead roles</span>
+    </div>
+    <div>
+      <span class="label">Languages</span>
+      <span>English · Hebrew</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-mark">Amit Naim</span>
+  <span>© 2025 · <span class="en-text">Senior Product Designer · Givatayim, Israel</span><span class="he-text">מעצב מוצר בכיר · גבעתיים, ישראל</span></span>
+  <a href="mailto:amitnaim.designer@gmail.com">amitnaim.designer@gmail.com</a>
+</footer>
+
+<!-- React + Babel for tweaks panel -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<!-- Data + Modal -->
+<script src="portfolio-data.js"></script>
+<script src="portfolio-modal.js"></script>
+
+<!-- Tweaks panel -->
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="tweaks-app.jsx"></script>
+
+<script>
+  // ─── Language toggle ───
+  function setLang(lang) {
+    document.body.classList.toggle('he', lang === 'he');
+    document.documentElement.setAttribute('lang', lang);
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+    // Re-render dynamic content
+    if (window.__retranslatePortfolio) window.__retranslatePortfolio();
+  }
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.dataset.lang));
+  });
+
+  // ─── Fade-up on scroll ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+        observer.unobserve(el.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  // Initial in-view
+  document.querySelectorAll('.fade-up').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight) el.classList.add('visible');
+  });
+
+  // ─── Nav background switches to light when scrolled past hero ───
+  const hero = document.querySelector('.hero');
+  function updateNavBg() {
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    document.body.classList.toggle('nav-light', heroBottom < 64);
+  }
+  window.addEventListener('scroll', updateNavBg, { passive: true });
+  updateNavBg();
+
+  // ─── Gooey morph portrait: synced morph + drifting gradient + face tracking ───
+  (function() {
+    const blob      = document.getElementById('gooeyBlob');
+    const container = document.getElementById('faceContainer');
+    const faces     = Array.from(document.querySelectorAll('.face-photo'));
+    if (!container || !faces.length) return;
+
+    // Morph keyframes (same radii as the CSS @keyframes) — JS interpolates so the
+    // photo frame morphs in lockstep with the blob behind it.
+    const RADII = [
+      [42,58,70,30, 45,45,55,55],
+      [70,30,46,54, 30,29,71,70],
+      [42,58,70,30, 45,45,55,55],
+      [100,60,60,100, 100,100,60,60],
+      [42,58,70,30, 45,45,55,55],
+    ];
+    const TIMES = [0, 0.34, 0.50, 0.67, 1.0];
+    const CYCLE = 3000;
+    const lerp = (a, b, t) => a + (b - a) * t;
+
+    function morphRadius(t) {
+      for (let i = 0; i < TIMES.length - 1; i++) {
+        if (t >= TIMES[i] && t < TIMES[i + 1]) {
+          const seg = (t - TIMES[i]) / (TIMES[i + 1] - TIMES[i]);
+          const a = RADII[i], b = RADII[i + 1];
+          const v = a.map((x, j) => lerp(x, b[j], seg).toFixed(1));
+          return `${v[0]}% ${v[1]}% ${v[2]}% ${v[3]}% / ${v[4]}% ${v[5]}% ${v[6]}% ${v[7]}%`;
+        }
+      }
+      return '42% 58% 70% 30% / 45% 45% 55% 55%';
+    }
+
+    // Drifting gradient angle
+    let gradAngle = 135, gradTarget = 135;
+    const newTarget = () => { gradTarget = Math.random() * 360; };
+    newTarget();
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function tick(ts) {
+      if (!reduce) container.style.borderRadius = morphRadius((ts % CYCLE) / CYCLE);
+      const diff = gradTarget - gradAngle;
+      const wrapped = ((diff + 540) % 360) - 180;
+      gradAngle += wrapped * 0.005;
+      if (Math.abs(wrapped) < 1) newTarget();
+      blob.style.backgroundImage = `linear-gradient(${gradAngle}deg, #34e0f0 0%, #b400ff 100%)`;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    // Face switching — mouse DIRECTION from center, with a neutral dead zone.
+    // Grid: 1 2 3 / 4 5 6 / 7 8 9 (5 = looking straight ahead).
+    let lastIdx = 5;
+    const DEAD = 0.15;
+    function gridIdx(nx, ny) {
+      const dx = nx - 0.5, dy = ny - 0.5;
+      const col = dx < -DEAD ? 0 : dx > DEAD ? 2 : 1;
+      const row = dy < -DEAD ? 0 : dy > DEAD ? 2 : 1;
+      return row * 3 + col + 1;
+    }
+    function switchFace(idx) {
+      if (idx === lastIdx) return;
+      const prev = container.querySelector('.face-photo.active');
+      const next = faces.find(f => Number(f.dataset.face) === idx);
+      if (!next) return;
+      if (prev) {
+        prev.classList.remove('active');
+        prev.classList.add('exit');
+        prev.addEventListener('transitionend', () => prev.classList.remove('exit'), { once: true });
+      }
+      next.classList.add('active');
+      lastIdx = idx;
+    }
+    hero.addEventListener('mousemove', (e) => {
+      const r = hero.getBoundingClientRect();
+      switchFace(gridIdx((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height));
+    });
+    hero.addEventListener('mouseleave', () => switchFace(5));
+  })();
+</script>
+
+</body>
+</html>
